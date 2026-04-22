@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>NotoriousPrezzo®</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+         :root {
+            --bg: #050505;
+            --accent: #f5f0e6;
+            --accent-soft: #c9c1b0;
+            --text-main: #f7f7f7;
+            --text-muted: #a0a0a0;
+            --highlight: #ffb347;
+            --danger: #ff4b6e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        }
+        /* Page load + base */
+        
+        body {
+            background: radial-gradient(circle at 0% 0%, rgba(245, 240, 230, 0.05), transparent 55%), radial-gradient(circle at 100% 100%, rgba(255, 179, 71, 0.12), transparent 60%), radial-gradient(circle at 0% 100%, rgba(255, 75, 110, 0.1), transparent 55%), var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        body.page-ready {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* particles behind everything */
+        
+        .bg-particles {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            opacity: 0.75;
+            animation: particle-drift 22s linear infinite;
+        }
+        
+        .particle:nth-child(3n + 1) {
+            background: radial-gradient(circle, rgba(245, 240, 230, 0.9), rgba(245, 240, 230, 0));
+            box-shadow: 0 0 10px rgba(245, 240, 230, 0.7), 0 0 24px rgba(245, 240, 230, 0.28);
+        }
+        
+        .particle:nth-child(3n + 2) {
+            background: radial-gradient(circle, rgba(255, 179, 71, 0.9), rgba(255, 179, 71, 0));
+            box-shadow: 0 0 10px rgba(255, 179, 71, 0.75), 0 0 28px rgba(255, 179, 71, 0.45);
+        }
+        
+        .particle:nth-child(3n) {
+            background: radial-gradient(circle, rgba(255, 75, 110, 0.9), rgba(255, 75, 110, 0));
+            box-shadow: 0 0 10px rgba(255, 75, 110, 0.8), 0 0 30px rgba(255, 75, 110, 0.5);
+        }
+        
+        .particle:nth-child(1) {
+            top: 8%;
+            left: 12%;
+            animation-duration: 24s;
+            animation-delay: -4s;
+        }
+        
+        .particle:nth-child(2) {
+            top: 20%;
+            left: 82%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+        
+        .particle:nth-child(3) {
+            top: 65%;
+            left: 18%;
+            animation-duration: 26s;
+            animation-delay: -7s;
+        }
+        
+        .particle:nth-child(4) {
+            top: 78%;
+            left: 72%;
+            animation-duration: 30s;
+            animation-delay: -12s;
+        }
+        
+        .particle:nth-child(5) {
+            top: 42%;
+            left: 50%;
+            animation-duration: 32s;
+            animation-delay: -3s;
+        }
+        
+        .particle:nth-child(6) {
+            top: 12%;
+            left: 55%;
+            animation-duration: 27s;
+            animation-delay: -15s;
+        }
+        
+        .particle:nth-child(7) {
+            top: 30%;
+            left: 25%;
+            animation-duration: 29s;
+            animation-delay: -6s;
+        }
+        
+        .particle:nth-child(8) {
+            top: 55%;
+            left: 80%;
+            animation-duration: 31s;
+            animation-delay: -9s;
+        }
+        
+        .particle:nth-child(9) {
+            top: 85%;
+            left: 40%;
+            animation-duration: 33s;
+            animation-delay: -18s;
+        }
+        
+        .particle:nth-child(10) {
+            top: 5%;
+            left: 90%;
+            animation-duration: 26s;
+            animation-delay: -11s;
+        }
+        
+        .particle:nth-child(11) {
+            top: 50%;
+            left: 10%;
+            animation-duration: 35s;
+            animation-delay: -20s;
+        }
+        
+        .particle:nth-child(12) {
+            top: 90%;
+            left: 85%;
+            animation-duration: 34s;
+            animation-delay: -14s;
+        }
+        
+        @keyframes particle-drift {
+            0% {
+                transform: translate3d(0, 0, 0);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate3d(20px, -40px, 0);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translate3d(-10px, -80px, 0);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translate3d(-30px, -40px, 0);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate3d(0, -120px, 0);
+                opacity: 0.2;
+            }
+        }
+        /* Page container */
+        
+        .page-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px 18px 40px;
+        }
+        /* Floating animation for hero card */
+        
+        @keyframes float-soft {
+            0% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-14px) scale(1.01);
+            }
+            100% {
+                transform: translateY(0px) scale(1);
+            }
+        }
+        /* HERO SECTION (A) */
+        
+        .hero-section {
+            margin-bottom: 32px;
+        }
+        
+        .hero-card {
+            background: radial-gradient(circle at top left, rgba(245, 240, 230, 0.08), transparent 55%), radial-gradient(circle at bottom right, rgba(255, 179, 71, 0.06), transparent 60%), rgba(0, 0, 0, 0.88);
+            border-radius: 22px;
+            padding: 26px 24px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+            gap: 28px;
+            border: 1px solid rgba(245, 240, 230, 0.16);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+            animation: float-soft 8s ease-in-out infinite;
+        }
+        
+        @media (max-width: 860px) {
+            .hero-card {
+                grid-template-columns: 1fr;
+                padding: 22px 18px;
+            }
+        }
+        
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(245, 240, 230, 0.06);
+            border: 1px solid rgba(245, 240, 230, 0.16);
+            font-size: 12px;
+            color: var(--accent-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 10px;
+        }
+        
+        .tag-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 20%, #fffbf3, #ffb347);
+            box-shadow: 0 0 12px rgba(255, 179, 71, 0.8);
+        }
+        
+        .title-main {
+            font-size: clamp(2rem, 2.6vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2px;
+            text-shadow: 0 0 12px rgba(245, 240, 230, 0.12);
+            animation: titleGlow 4s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%,
+            100% {
+                text-shadow: 0 0 12px rgba(245, 240, 230, 0.1), 0 0 24px rgba(245, 240, 230, 0.05);
+            }
+            50% {
+                text-shadow: 0 0 18px rgba(245, 240, 230, 0.22), 0 0 32px rgba(245, 240, 230, 0.18);
+            }
+        }
+        
+        .title-sub {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        
+        .chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .chip {
+            position: relative;
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(201, 193, 176, 0.15);
+            background: rgba(0, 0, 0, 0.65);
+            color: var(--accent-soft);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: transform 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+            overflow: hidden;
+        }
+        
+        .chip::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( 120deg, transparent 0%, rgba(245, 240, 230, 0.35) 40%, transparent 80%);
+            transform: translateX(-120%);
+            transition: transform 0.4s ease-out;
+            pointer-events: none;
+        }
+        
+        .chip:hover {
+            transform: translateY(-2px);
+            border-color: rgba(245, 240, 230, 0.55);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+        }
+        
+        .chip:hover::after {
+            transform: translateX(120%);
+        }
+        
+        .chip-flag {
+            font-size: 12px;
+        }
+        
+        .chip-hot {
+            border-color: rgba(255, 75, 110, 0.65);
+            color: #ffd9e1;
+            background: linear-gradient(135deg, rgba(255, 75, 110, 0.25), rgba(0, 0, 0, 0.9));
+        }
+        
+        .chip-ghost {
+            border-style: dashed;
+            border-color: rgba(245, 240, 230, 0.35);
+        }
+        
+        .about-card {
+            margin-top: 10px;
+            padding: 14px 14px 12px;
+            border-radius: 16px;
+            background: radial-gradient(circle at top left, #252525 0, #101010 45%, #050505 100%);
+            border: 1px solid rgba(245, 240, 230, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: transform 0.22s ease-out, box-shadow 0.22s ease-out, border-color 0.22s ease-out;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.9);
+            border-color: rgba(245, 240, 230, 0.3);
+        }
+        
+        .about-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--accent-soft);
+            letter-spacing: 0.16em;
+        }
+        
+        .about-line {
+            font-size: 14px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .about-emoji {
+            font-size: 16px;
+        }
+        
+        .about-scroll {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            max-height: 120px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        
+        .about-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+        
+        .about-scroll::-webkit-scrollbar-thumb {
+            background: rgba(245, 240, 230, 0.35);
+            border-radius: 999px;
+        }
+        
+        .section-label {
+            margin-top: 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-muted);
+        }
+        
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .skill-pill {
+            border-radius: 999px;
+            padding: 7px 11px;
+            font-size: 12px;
+            border: 1px solid rgba(245, 240, 230, 0.16);
+            background: linear-gradient(135deg, rgba(245, 240, 230, 0.06), rgba(0, 0, 0, 0.9));
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+        }
+        
+        .skill-pill .bullet {
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--highlight);
+            box-shadow: 0 0 8px rgba(255, 179, 71, 0.8);
+        }
+        
+        .skill-pill.hot {
+            border-color: rgba(255, 75, 110, 0.7);
+            color: #ffdbe4;
+            background: linear-gradient(135deg, rgba(255, 75, 110, 0.25), rgba(0, 0, 0, 0.9));
+        }
+        
+        .skill-pill:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 179, 71, 0.65);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+        }
+        
+        .social-row {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .social-pill {
+            font-size: 12px;
+            border-radius: 999px;
+            padding: 8px 13px;
+            border: 1px solid rgba(245, 240, 230, 0.16);
+            background: rgba(0, 0, 0, 0.9);
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.18s ease-out;
+        }
+        
+        .social-pill:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 18px rgba(245, 240, 230, 0.25);
+            border-color: rgba(245, 240, 230, 0.4);
+        }
+        
+        .social-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            background: radial-gradient(circle at 30% 20%, #fffbf3, #ffb347);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #111;
+        }
+        /* Right side gallery */
+        
+        .media-panel {
+            background: linear-gradient(145deg, #141414, #050505);
+            border-radius: 16px;
+            padding: 16px 14px;
+            border: 1px solid rgba(245, 240, 230, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: float-soft 9s ease-in-out infinite;
+        }
+        
+        .media-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .media-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent-soft);
+        }
+        
+        .media-tag {
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 240, 230, 0.2);
+            color: var(--accent);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 6px;
+        }
+        
+        .media-tile {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: radial-gradient(circle at top, #333, #111 60%, #000 100%);
+            border: 1px solid rgba(245, 240, 230, 0.12);
+            min-height: 90px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            padding: 6px;
+            transition: all 0.22s ease-out;
+        }
+        
+        .media-tile:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.9);
+            border-color: rgba(245, 240, 230, 0.5);
+        }
+        
+        .media-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent-soft);
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 999px;
+            padding: 3px 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .media-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--danger);
+            box-shadow: 0 0 8px rgba(255, 75, 110, 0.8);
+        }
+        
+        .media-cta {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        .code-span {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 11px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid rgba(245, 240, 230, 0.2);
+            color: var(--accent);
+        }
+        
+        .footer-row-hero {
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #18ff92;
+            box-shadow: 0 0 10px rgba(24, 255, 146, 0.8);
+        }
+        /* SERVICES SECTION (B) */
+        
+        .strip {
+            width: 100%;
+            margin-bottom: 24px;
+        }
+        
+        .strip-inner {
+            width: 100%;
+            padding: 24px 24px;
+            border-radius: 18px;
+            background: radial-gradient(circle at top left, rgba(245, 240, 230, 0.04), transparent 50%), radial-gradient(circle at bottom right, rgba(255, 179, 71, 0.05), transparent 55%), rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(245, 240, 230, 0.12);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+        }
+        
+        .strip-label {
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        
+        .strip-title {
+            font-size: clamp(1.3rem, 2vw, 1.6rem);
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .strip-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            max-width: 680px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .strip-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .strip-tag {
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 240, 230, 0.18);
+            color: var(--accent-soft);
+            background: rgba(0, 0, 0, 0.85);
+        }
+        /* PRICING SECTION (C) */
+        
+        .strip-inner-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        
+        .plan-card {
+            border-radius: 16px;
+            padding: 16px 14px;
+            background: radial-gradient(circle at top, #181818, #050505 60%);
+            border: 1px solid rgba(245, 240, 230, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-main);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.8);
+            transition: transform 0.22s ease-out, box-shadow 0.22s ease-out, border-color 0.22s ease-out;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.9);
+            border-color: rgba(245, 240, 230, 0.3);
+        }
+        
+        .plan-card-hot {
+            border-color: rgba(255, 179, 71, 0.6);
+            background: radial-gradient(circle at top, rgba(255, 179, 71, 0.12), #050505 60%);
+        }
+        
+        .plan-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent-soft);
+        }
+        
+        .plan-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .plan-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 6px 0 0;
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .plan-list li::before {
+            content: "• ";
+            color: var(--highlight);
+        }
+        
+        .plan-foot {
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--accent-soft);
+        }
+        /* FOOTER */
+        
+        .footer-bar {
+            width: 100%;
+            border-top: 1px solid rgba(245, 240, 230, 0.12);
+            padding-top: 12px;
+            margin-top: 10px;
+        }
+        
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        .footer-right {
+            text-align: right;
+        }
+        /* Mobile responsiveness */
+        
+        @media (max-width: 900px) {
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .footer-right {
+                text-align: left;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-wrap {
+                padding: 24px 14px 32px;
+            }
+            .title-main {
+                font-size: 1.8rem;
+                text-align: center;
+            }
+            .title-sub,
+            .chips-row {
+                text-align: center;
+                justify-content: center;
+            }
+            .chips-row {
+                gap: 6px;
+            }
+            .footer-row-hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-wrap {
+                padding: 20px 10px 28px;
+            }
+            .hero-card {
+                padding: 18px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="page-wrap">
+        <!-- HERO + GALLERY (A) -->
+        <section class="hero-section">
+            <div class="hero-card">
+                <!-- LEFT -->
+                <div>
+                    <div class="tag-pill">
+                        <span class="tag-dot"></span>
+                        <span>Web3 presence • Live</span>
+                    </div>
+
+                    <div class="title-main">NotoriousPrezzo®</div>
+                    <div class="title-sub">Personal profile • Nairobi</div>
+
+                    <div class="chips-row">
+                        <div class="chip chip-ghost">
+                            <span class="chip-flag">🇳🇱🇰🇪</span>
+                            <span>On a come 🆙 🚀</span>
+                        </div>
+                        <div class="chip chip-hot">
+                            <span>Married to the Game 💸</span>
+                        </div>
+                        <div class="chip">
+                            <span>Batman 😈</span>
+                        </div>
+                    </div>
+
+                    <article class="about-card">
+                        <div class="about-title">About • أحب نفسك أولا</div>
+                        <div class="about-line">
+                            <span class="about-emoji">📵</span>
+                            <span>Me time 😤 • tuned out, locked in.</span>
+                        </div>
+                        <div class="about-scroll">
+                            You are scrolling the inner world of someone who rides for his circle and keeps his grind loud enough to speak for him. Batman energy in real life, no cape, just discipline and motion.
+                            <br><br> Every chapter reads the same theme: choose yourself first, protect your peace, stack your wins, and let the timeline guess the rest.
+                        </div>
+                    </article>
+
+                    <div>
+                        <div class="section-label">Skills • What I’m on</div>
+                        <div class="skills-grid">
+                            <div class="skill-pill">
+                                <span class="bullet"></span>
+                                <span>I ride for my ni***s</span>
+                            </div>
+                            <div class="skill-pill">
+                                <span class="bullet"></span>
+                                <span>Paper chaser</span>
+                            </div>
+                            <div class="skill-pill hot">
+                                <span class="bullet"></span>
+                                <span>I'm done telling y'all that I'm him 🦍</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="section-label">Connect • Socials</div>
+                        <div class="social-row">
+                            <a class="social-pill" href="https://www.instagram.com/r.etro_valkeryy" target="_blank" rel="noopener noreferrer">
+                                <span class="social-icon">IG</span>
+                                <span>@r.etro_valkeryy</span>
+                            </a>
+
+                            <a class="social-pill" href="https://webfluential.com/r-etro_valkeryy" target="_blank" rel="noopener noreferrer">
+                                <span class="social-icon">WF</span>
+                                <span>Webfluential</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT -->
+                <aside class="media-panel">
+                    <div class="media-header">
+                        <div class="media-title">Projects • HD Gallery</div>
+                        <span class="media-tag">Slots ready</span>
+                    </div>
+
+                    <div class="media-grid">
+                        <div class="media-tile">
+                            <span class="media-label">
+                <span class="media-dot"></span> SLOT 01
+                            </span>
+                        </div>
+                        <div class="media-tile">
+                            <span class="media-label">
+                <span class="media-dot"></span> SLOT 02
+                            </span>
+                        </div>
+                        <div class="media-tile">
+                            <span class="media-label">
+                <span class="media-dot"></span> SLOT 03
+                            </span>
+                        </div>
+                        <div class="media-tile">
+                            <span class="media-label">
+                <span class="media-dot"></span> SLOT 04
+                            </span>
+                        </div>
+                        <div class="media-tile">
+                            <span class="media-label">
+                <span class="media-dot"></span> SLOT 05
+                            </span>
+                        </div>
+                        <div class="media-tile">
+                            <span class="media-label">
+                <span class="media-dot"></span> SLOT 06
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="media-cta">
+                        Swap these slots for your real HD shots when you are ready. Keep filenames clean, drop them in, and let the gallery tell the story for you.
+                        <span class="code-span">/assets/notorious-prezzo/</span>
+                    </p>
+
+                    <div class="footer-row-hero">
+                        <span>
+              <span class="status-dot"></span> Web3 presence – live
+                        </span>
+                        <span>Nairobi • 2026</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="strip">
+            <div class="strip-inner strip-inner-grid">
+                <div>
+                    <div class="strip-label">Services • What I build</div>
+                    <h2 class="strip-title">Clean personal profiles for people who are really him.</h2>
+                    <p class="strip-text">
+                        Not everyone needs a whole company site. Some people just need one page that looks better than everyone’s Instagram bio link. That’s the lane here.
+                    </p>
+                    <div class="strip-tags">
+                        <span class="strip-tag">Single-page profiles</span>
+                        <span class="strip-tag">HD gallery ready</span>
+                        <span class="strip-tag">IG & Webfluential links</span>
+                        <span class="strip-tag">Built for phones</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section class="strip">
+            <div class="strip-inner strip-inner-grid">
+                <div class="strip-label">Pricing • Nairobi market</div>
+                <div class="plans-grid">
+                    <article class="plan-card">
+                        <div class="plan-label">Starter • Just presence</div>
+                        <div class="plan-price">1,500 KES</div>
+                        <ul class="plan-list">
+                            <li>Single-page profile</li>
+                            <li>Basic about + skills</li>
+                            <li>One social link</li>
+                            <li>Delivered as HTML file</li>
+                        </ul>
+                        <div class="plan-foot">For people who just need a clean link to share.</div>
+                    </article>
+
+                    <article class="plan-card plan-card-hot">
+                        <div class="plan-label">Standard • Gallery on go</div>
+                        <div class="plan-price">2,500 KES</div>
+                        <ul class="plan-list">
+                            <li>Full profile layout like this</li>
+                            <li>HD gallery slots live</li>
+                            <li>Multiple social links</li>
+                            <li>Mobile-ready design</li>
+                        </ul>
+                        <div class="plan-foot">For creatives, hustlers, and “I’m him” portfolios.</div>
+                    </article>
+
+                    <article class="plan-card">
+                        <div class="plan-label">Custom • You’re that guy</div>
+                        <div class="plan-price">3,500+ KES</div>
+                        <ul class="plan-list">
+                            <li>Custom sections & copy</li>
+                            <li>Extra pages or blog</li>
+                            <li>Hosting setup help</li>
+                            <li>Ongoing tweaks & updates</li>
+                        </ul>
+                        <div class="plan-foot">For people who want something nobody else has.</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-bar">
+            <div class="footer-inner">
+                <span>NotoriousPrezzo® • Personal profile web3 layout</span>
+                <span class="footer-right">Built in Nairobi • 2026</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            document.body.classList.add('page-ready');
+        });
+    </script>
+</body>
+
+</html>
